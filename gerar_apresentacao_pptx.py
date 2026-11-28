@@ -159,14 +159,17 @@ def add_rich_paragraphs(
         segments = entry if isinstance(entry, list) else [(entry, False, False, TEXT_DARK)]
         for seg in segments:
             if isinstance(seg, str):
-                txt, b, it, col = seg, False, False, TEXT_DARK
+                txt, b, it, col, url = seg, False, False, TEXT_DARK, None
             else:
                 txt = seg[0]
                 b = seg[1] if len(seg) > 1 else False
                 it = seg[2] if len(seg) > 2 else False
                 col = seg[3] if len(seg) > 3 else TEXT_DARK
+                url = seg[4] if len(seg) > 4 else None
             r = p.add_run()
             r.text = txt
+            if url:
+                r.hyperlink.address = url
             r.font.name = FONT_NAME
             r.font.size = fpt(sz, enforce_min=enforce_min)
             r.font.bold = b
@@ -1379,7 +1382,12 @@ def build_deck() -> None:
     # 24. MODOS DE BALANCEAMENTO (ANTIGO 26 — LEGENDA MAIOR NO 1º GRAFICO)
     # ===============================================================
     s = new_slide(prs)
-    add_chrome(s, "Modos de balanceamento: Macro-F1 e tempo (36 execuções)", next_lbl(), "Elaborado pelo autor (2026).")
+    add_chrome(
+        s,
+        "Modos de balanceamento: Macro-F1 e tempo (36 execuções)",
+        next_lbl(),
+        "Elaborado pelo autor (2026) — github.com/Matheus-Sanchez/teste-modelos-tcc.",
+    )
     add_picture_fit(s, SLIDE_FIG_DIR / "fig_balanceamento_macro_f1_slide.png", 0.22, 0.82, 7.15, 5.42)
     add_picture_fit(s, SLIDE_FIG_DIR / "fig_342_balanceamento_tempo_treino_slide.png", 7.45, 0.82, 5.66, 5.42)
     add_textbox(
@@ -1636,7 +1644,7 @@ def build_deck() -> None:
     s = new_slide(prs)
     add_chrome(s, "Dois ambientes computacionais e versões auditadas", next_lbl(), "Elaborado pelo autor (2026).")
     add_styled_table(
-        s, 0.42, 0.90, 12.49, 5.55,
+        s, 0.42, 0.84, 12.49, 4.68,
         ["Componente", "Ambiente 1: Win / WSL2", "Ambiente 2: iMac M4"],
         [
             ["SO / Arq.", "Ubuntu 22.04.5 (WSL2) + Win nativo (x86-64)", "macOS 15.5 (ARM64, Metal)"],
@@ -1649,6 +1657,24 @@ def build_deck() -> None:
         col_widths=[2.35, 5.07, 5.07],
         alignments=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT],
         font_size=18, header_font_size=18,
+    )
+    add_bottom_strip(
+        s, 5.64, 1.12,
+        [
+            [
+                ("Código (72 modelos): ", True, False, SENAC_BLUE),
+                ("Matheus-Sanchez/projeto-tcc-quantico", False, False, TEXT_DARK, "https://github.com/Matheus-Sanchez/projeto-tcc-quantico"),
+            ],
+            [
+                ("Triagem (36 runs): ", True, False, SENAC_BLUE),
+                ("Matheus-Sanchez/teste-modelos-tcc", False, False, TEXT_DARK, "https://github.com/Matheus-Sanchez/teste-modelos-tcc"),
+            ],
+            [
+                ("Resultados e pesos: ", True, False, SENAC_BLUE),
+                ("Acervo público no Google Drive", False, False, TEXT_DARK, "https://drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ?usp=sharing"),
+            ],
+        ],
+        font_size=18,
     )
 
     # ===============================================================
@@ -2155,7 +2181,7 @@ def build_deck() -> None:
             [("Controle Dense20 e contabilidade paramétrica: ", True, False, SENAC_BLUE), ("evita falsos positivos arquiteturais e separa pesos da cabeça vs. inferência completa", False, False, TEXT_DARK)],
             [("Auditoria de calibração, Bayes e explicabilidade: ", True, False, SENAC_BLUE), ("ECE/NLL/Brier, 1.336 posteriores, 576 Grad-CAM e 73.728 oclusões (ρ = 0,002)", False, False, TEXT_DARK)],
             [("Telemetria multiplataforma de hardware e energia: ", True, False, SENAC_BLUE), ("speedups exatos, CPU, RSS, GPU RTX/AGX, I/O e sensores macmon no Apple M4", False, False, TEXT_DARK)],
-            [("Auditoria crítica de dados e literatura: ", True, False, SENAC_BLUE), ("tracks no GTSRB (67,9%), duplicatas/conflitos no FER2013 e divergências em artigos", False, False, TEXT_DARK)],
+            [("Auditoria crítica e ciência aberta: ", True, False, SENAC_BLUE), ("tracks no GTSRB (67,9%), duplicatas/conflitos no FER2013 e repositórios/resultados públicos (GitHub e Drive)", False, False, TEXT_DARK)],
         ],
         y_start=0.92, row_h=1.04, gap=0.14, numbered=True, font_size=18,
     )
@@ -2192,14 +2218,33 @@ def build_deck() -> None:
     top_bar2.line.fill.background()
 
     if LOGO_PATH.exists():
-        add_picture_fit(s, LOGO_PATH, 5.4, 0.78, 2.5, 1.75)
-    add_textbox(s, 1.5, 2.95, 10.33, 0.85, "Obrigado!", font_size=38, bold=True, color=SENAC_BLUE, align=PP_ALIGN.CENTER)
-    add_textbox(s, 1.5, 3.88, 10.33, 0.55, "Perguntas?", font_size=24, color=SENAC_ORANGE, bold=True, align=PP_ALIGN.CENTER)
-    add_textbox(s, 1.5, 4.82, 10.33, 0.50, "Matheus Sanchez Duda", font_size=21, bold=True, color=TEXT_DARK, align=PP_ALIGN.CENTER)
+        add_picture_fit(s, LOGO_PATH, 5.4, 0.35, 2.5, 1.40)
+    add_textbox(s, 1.5, 1.88, 10.33, 0.72, "Obrigado!", font_size=38, bold=True, color=SENAC_BLUE, align=PP_ALIGN.CENTER)
+    add_textbox(s, 1.5, 2.66, 10.33, 0.48, "Perguntas?", font_size=24, color=SENAC_ORANGE, bold=True, align=PP_ALIGN.CENTER)
+    add_textbox(s, 1.5, 3.26, 10.33, 0.42, "Matheus Sanchez Duda", font_size=21, bold=True, color=TEXT_DARK, align=PP_ALIGN.CENTER)
     add_textbox(
-        s, 0.65, 5.45, 12.03, 1.05,
-        "Orientador: Prof. Samuel Mendes Sanches Junior\nCoorientador: Prof. Thyago Conchado Quintas",
-        font_size=18, color=TEXT_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.20,
+        s, 0.65, 3.74, 12.03, 0.80,
+        "Orientador: Prof. Samuel Mendes Sanches Junior  |  Coorientador: Prof. Thyago Conchado Quintas",
+        font_size=18, color=TEXT_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.15,
+    )
+    add_card(
+        s, 0.75, 4.70, 11.83, 2.40,
+        "Repositórios de código (GitHub) e resultados experimentais (Google Drive)",
+        items=[
+            [
+                ("Campanha principal (72 modelos): ", True, False, SENAC_BLUE),
+                ("github.com/Matheus-Sanchez/projeto-tcc-quantico", False, False, TEXT_DARK, "https://github.com/Matheus-Sanchez/projeto-tcc-quantico"),
+            ],
+            [
+                ("Inventário das 9 bases e balanceamento (36 runs): ", True, False, SENAC_BLUE),
+                ("github.com/Matheus-Sanchez/teste-modelos-tcc", False, False, TEXT_DARK, "https://github.com/Matheus-Sanchez/teste-modelos-tcc"),
+            ],
+            [
+                ("Checkpoints, features128 e telemetria: ", True, False, SENAC_BLUE),
+                ("drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ", False, False, TEXT_DARK, "https://drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ?usp=sharing"),
+            ],
+        ],
+        font_size=18, title_size=19, space_after=4, line_spacing=1.08, auto_height=False,
     )
 
     # ===============================================================

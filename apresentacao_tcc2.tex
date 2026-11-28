@@ -654,7 +654,7 @@
   \vspace{0.15cm}
   \centering
   {\footnotesize\bfseries\color{senacblue}Triagem preliminar na CNN original (\texttt{mixed\_float16}, lote 512, 2.486 épocas, 88,86 h acumuladas).}
-  \fonte{Elaborado pelo autor (2026).}
+  \fonte{Elaborado pelo autor (2026) --- \href{https://github.com/Matheus-Sanchez/teste-modelos-tcc}{\texttt{github.com/Matheus-Sanchez/teste-modelos-tcc}}.}
 \end{frame}
 
 % 26 - JUSTIFICATIVA OBJETIVA DE all_raw
@@ -847,7 +847,7 @@
 % 35 - DOIS AMBIENTES COMPUTACIONAIS
 \begin{frame}{Dois ambientes computacionais e versões auditadas}
   \centering
-  {\footnotesize
+  {\scriptsize
   \begin{tabular}{@{}lR{5.2cm}R{5.2cm}@{}}
     \toprule
     \textbf{Componente} & \textbf{Ambiente 1: Win / WSL2} & \textbf{Ambiente 2: iMac M4} \\
@@ -860,6 +860,13 @@
     Simulação / Tel. & PennyLane \& Qiskit Aer (Win); psutil, NVML & PennyLane 0.44.1; Qiskit 2.3.0; Aer 0.17.2; \texttt{macmon} \\
     \bottomrule
   \end{tabular}}
+  \vspace{0.10cm}
+  \begin{block}{Código-fonte público e acervo completo de resultados}
+    {\scriptsize
+    \textbf{72 modelos (principal):} \href{https://github.com/Matheus-Sanchez/projeto-tcc-quantico}{\color{senacblue}\texttt{github.com/Matheus-Sanchez/projeto-tcc-quantico}} \;\textbullet\;
+    \textbf{36 runs / bases:} \href{https://github.com/Matheus-Sanchez/teste-modelos-tcc}{\color{senacblue}\texttt{github.com/Matheus-Sanchez/teste-modelos-tcc}}\\[2pt]
+    \textbf{Checkpoints, \texttt{features128} e telemetria:} \href{https://drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ?usp=sharing}{\color{senacblue}\underline{Google Drive --- Acervo auditado do TCC}}}
+  \end{block}
   \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
@@ -1205,7 +1212,7 @@
     \item \textbf{Controle \texttt{Dense20} e contabilidade paramétrica:} evita falsos positivos arquiteturais e separa pesos da cabeça vs.\ inferência completa
     \item \textbf{Auditoria de calibração, Bayes e explicabilidade:} ECE/NLL/Brier, 1.336 posteriores, 576 Grad-CAM e 73.728 oclusões ($\rho = 0{,}002$)
     \item \textbf{Telemetria multiplataforma de hardware e energia:} \textit{speedups} exatos, CPU, RSS, GPU RTX/AGX, I/O e sensores \texttt{macmon} no Apple M4
-    \item \textbf{Auditoria crítica de dados e literatura:} \textit{tracks} no GTSRB (67,9\%), duplicatas/conflitos no FER2013 e divergências em artigos
+    \item \textbf{Auditoria crítica e ciência aberta:} \textit{tracks} no GTSRB (67,9\%), duplicatas/conflitos no FER2013, revisão da literatura e disponibilização pública dos repositórios no GitHub e resultados no Google Drive
   \end{enumerate}
 \end{frame}
 
@@ -1231,18 +1238,25 @@
 \setbeamertemplate{footline}{}
 \begin{frame}[plain]
   \centering
-  \vspace{0.5cm}
+  \vspace{0.15cm}
   \logosenacgrande
-  \vspace{0.6cm}
+  \vspace{0.25cm}
 
   {\Huge\bfseries\color{senacblue}Obrigado!\par}
-  \vspace{0.3cm}
-  {\Large\bfseries\color{senacorange}Perguntas?\par}
-  \vspace{0.6cm}
-  {\normalsize\bfseries Matheus Sanchez Duda\par}
   \vspace{0.15cm}
-  {\footnotesize\color{textmuted}Orientador: Prof. Samuel Mendes Sanches Junior\\
-  Coorientador: Prof. Thyago Conchado Quintas\par}
+  {\Large\bfseries\color{senacorange}Perguntas?\par}
+  \vspace{0.25cm}
+  {\normalsize\bfseries Matheus Sanchez Duda\par}
+  \vspace{0.08cm}
+  {\footnotesize\color{textmuted}Orientador: Prof. Samuel Mendes Sanches Junior \;|\; Coorientador: Prof. Thyago Conchado Quintas\par}
+  \vspace{0.25cm}
+  \begin{beamercolorbox}[wd=0.92\textwidth,sep=6pt,rounded=true,center]{block body}
+    {\scriptsize
+    \textbf{\color{senacblue}Repositórios de código (GitHub) e resultados experimentais (Google Drive):}\\[3pt]
+    \href{https://github.com/Matheus-Sanchez/projeto-tcc-quantico}{\color{senacblue}\texttt{github.com/Matheus-Sanchez/projeto-tcc-quantico}} \;(campanha principal --- 72 modelos)\\[2pt]
+    \href{https://github.com/Matheus-Sanchez/teste-modelos-tcc}{\color{senacblue}\texttt{github.com/Matheus-Sanchez/teste-modelos-tcc}} \;(inventário das 9 bases e 36 execuções de balanceamento)\\[2pt]
+    \href{https://drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ?usp=sharing}{\color{senacblue}\texttt{drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ}} \;(checkpoints e telemetria)}
+  \end{beamercolorbox}
 \end{frame}
 }
 

@@ -43,7 +43,7 @@ Arquivos dos slides: [apresentacao_tcc2_final.tex](file:///c:/Users/matheus.sdud
 **27 · Arquitetura clássica (0:45)** Mostrar o diagrama separado: extrator comum (`66.905`/`67.019` pesos) exportando `features128` (`.npy`) e os 3 fluxos clássicos.
 **28 · Cabeça híbrida (1:15)** Seguir o diagrama separado da esquerda para a direita: `features128` → `Dense(128, ReLU)` → `Dense(20, linear)` → 4 subcircuitos de 5 qubits (`RX` + 3 blocos `RZ-RY-RZ` + `CNOT` circular) → medição **Pauli-Y ($\langle Y \rangle \in [-1, 1]^{20}$)** → linear. 180 pesos quânticos (`19.272 + 21K` na cabeça), `404` avaliações no treino / `4` na validação, **sem emaranhamento entre os blocos**.
 **29 · Protocolo (0:45)** 100 épocas (Adam, $\eta=3\times 10^{-4}$, `seed=42`), seleção em validação, Macro-F1 e critérios de auditoria.
-**30 · Dois ambientes computacionais (0:45)** Apresentar as tabelas completas das **duas máquinas físicas**: (1) Estação Windows / WSL2 Ubuntu 22.04.5 LTS (`i7-14700K`, `15 GiB` RAM WSL, `RTX A2000 12GB`, CUDA 13.2, TF 2.21.0 / Keras 3.12.4) e (2) iMac `Mac16,3` Apple M4 (`macOS 15.5`, `16 GB` unificada, `.venv` CPython 3.12.3, TF 2.18.1 + Metal, PyTorch 2.8.0, PennyLane 0.44.1, Qiskit 2.3.0 / Aer 0.17.2).
+**30 · Dois ambientes computacionais (0:45)** Apresentar as tabelas completas das **duas máquinas físicas**: (1) Estação Windows / WSL2 Ubuntu 22.04.5 LTS (`i7-14700K`, `15 GiB` RAM WSL, `RTX A2000 12GB`, CUDA 13.2, TF 2.21.0 / Keras 3.12.4) e (2) iMac `Mac16,3` Apple M4 (`macOS 15.5`, `16 GB` unificada, `.venv` CPython 3.12.3, TF 2.18.1 + Metal, PyTorch 2.8.0, PennyLane 0.44.1, Qiskit 2.3.0 / Aer 0.17.2). Apontar a faixa inferior com os dois repositórios públicos no GitHub (`projeto-tcc-quantico` e `teste-modelos-tcc`) e a pasta pública do Google Drive com todos os *checkpoints* e telemetria.
 
 ## 5. Resultados (8:00)
 **31 · Tabela Macro-F1 (1:00)** Guiar o olhar: coluna Híbrido vs. CNN e vs. `Dense20`. Mostrar proximidade e citar o asterisco do GTSRB.
@@ -61,7 +61,7 @@ Arquivos dos slides: [apresentacao_tcc2_final.tex](file:///c:/Users/matheus.sdud
 **41 · Retomada (0:45)** Responder à pergunta e à hipótese. Repetir a frase-guia.
 **42 · Contribuições (0:45)** Quatro pontos: campanha/revisão nas 9 bases (CIFAR-100 Coarse), controle `Dense20`, decomposição 4×5 qubits e auditoria crítica.
 **43 · Limitações e futuro (0:45)** Multi-seed, GTSRB *track-aware*, emaranhamento/cuQuantum, paridade de parâmetros e ruído NISQ/QPUs reais.
-**44 · Obrigado (0:45)** Agradecer aos orientadores e abrir para perguntas da banca.
+**44 · Obrigado (0:45)** Agradecer aos orientadores, destacar os links diretos dos repositórios no GitHub e do acervo no Google Drive na tela e abrir para perguntas da banca.
 
 ---
 

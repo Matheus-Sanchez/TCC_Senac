@@ -465,7 +465,7 @@ Para responder a essa questão de forma rastreável, a investigação bibliográ
     \item \texttt{"GTSRB"} \texttt{AND} \texttt{(CNN} \texttt{OR} \texttt{quantum)} \texttt{AND} \texttt{classification}.
 \end{itemize}
 
-No processamento preliminar automatizado das buscas orientadas às bases de dados, foram coletadas \textbf{5.925 ocorrências brutas}, as quais originaram \textbf{3.297 grupos distintos} após o agrupamento e remoção de duplicatas. Nessa etapa automatizada, \textbf{1.025 registros} foram sinalizados preliminarmente como candidatos aderentes e \textbf{2.272 registros} foram excluídos automaticamente. Cumpre ressaltar, como limitação metodológica explícita, que essas contagens refletem um \textbf{mapeamento bibliográfico preliminar}, e não o total imediato de artigos elegíveis: a triagem automatizada depende da disponibilidade de resumos nos metadados exportados (podendo descartar registros sem resumo completo) e não substitui a decisão humana de elegibilidade baseada na leitura integral do protocolo experimental. A partir desse mapeamento e da conferência focalizada por conjunto de dados, consolidou-se uma amostra de 28 registros levantados (19 clássicos e 9 quânticos/híbridos), acrescida de estudos candidatos verificados pontualmente para cobrir lacunas específicas das nove bases, cuja rastreabilidade individual encontra-se documentada no Apêndice~\ref{ap:matriz_revisao}. A Figura~\ref{fig:funil_busca_bibliografica} sintetiza visualmente o funil de identificação, desduplicação, triagem automática e seleção final desses registros.
+No processamento preliminar automatizado das buscas orientadas às bases de dados, foram coletadas \textbf{5.925 ocorrências brutas}, as quais originaram \textbf{3.297 grupos distintos} após o agrupamento e remoção de duplicatas. Nessa etapa automatizada, \textbf{1.025 registros} foram sinalizados preliminarmente como candidatos aderentes e \textbf{2.272 registros} foram excluídos automaticamente. Cumpre ressaltar, como limitação metodológica explícita, que essas contagens refletem um \textbf{mapeamento bibliográfico preliminar}, e não o total imediato de artigos elegíveis: a triagem automatizada depende da disponibilidade de resumos nos metadados exportados (podendo descartar registros sem resumo completo) e não substitui a decisão humana de elegibilidade baseada na leitura integral do protocolo experimental. A partir desse mapeamento e da conferência focalizada por conjunto de dados, consolidou-se uma amostra de 28 registros levantados (19 clássicos e 9 quânticos/híbridos), acrescida de estudos candidatos verificados pontualmente para cobrir lacunas específicas das nove bases, cuja síntese crítica estruturada encontra-se consolidada na Seção~\ref{sec:trabalhos_correlatos} (Tabelas~\ref{tab:correlatos_classicos_9_bases} e~\ref{tab:correlatos_quanticos_9_bases}). A Figura~\ref{fig:funil_busca_bibliografica} sintetiza visualmente o funil de identificação, desduplicação, triagem automática e seleção final desses registros.
 
 \begin{figure}[H]
     \centering
@@ -507,7 +507,7 @@ A utilização de múltiplos conjuntos de dados públicos e padronizados é esse
 
 Na literatura de visão computacional, arquiteturas que apresentam excelente desempenho em bases simples de dígitos frequentemente sofrem degradação expressiva quando submetidas a imagens com texturas densas, múltiplos canais de cor ou dezenas de classes \cite{LeCun2015}. No campo do Aprendizado de Máquina Quântico, essa questão é ainda mais crítica: como circuitos quânticos simulados operam com poucos qubits, a redução dimensional imposta pelo extrator clássico pode preservar informações suficientes para separar dez classes simples, mas colapsar representações em domínios mais complexos \cite{mcclean2018barren,schuld2021effect}.
 
-Por esse motivo, o protocolo experimental deste trabalho foi desenhado sobre um conjunto diversificado de nove bases de dados, documentadas e gerenciadas de forma centralizada no repositório do projeto (\path{configs/datasets.yaml} e \path{notebooks/dataset_inventory.ipynb}) \cite{Wazlawick2020}. Essa seleção abrange desde conjuntos de referência canônicos de validação rápida até problemas multiclasse com forte desbalanceamento e ruído visual.
+Por esse motivo, o protocolo experimental deste trabalho foi desenhado sobre um conjunto diversificado de nove bases de dados, documentadas e gerenciadas de forma centralizada nos repositórios públicos do projeto (\texttt{teste-modelos-tcc} e \texttt{projeto-tcc-quantico}, em \path{configs/datasets.yaml} e \path{notebooks/dataset_inventory.ipynb}) \cite{Wazlawick2020,duda2026repotestes,duda2026repoquantico}. Essa seleção abrange desde conjuntos de referência canônicos de validação rápida até problemas multiclasse com forte desbalanceamento e ruído visual.
 
 \subsection{Caracterização dos 9 conjuntos de dados de referência}
 
@@ -1988,7 +1988,7 @@ Cabe explicitar que caracterizar o desenho experimental como comparativo não si
 \section{Solução proposta}
 \label{sec:solucao}
 
-A solução desenvolvida consiste em um fluxo computacional unificado e auditável para classificação supervisionada multiclasse nos nove conjuntos de dados de referência (MNIST, Fashion-MNIST, KMNIST, EMNIST Balanced, CIFAR-10, CIFAR-100 Coarse, SVHN, GTSRB e FER2013). Esse fluxo integra padronização de entradas, divisão estratificada fixa, treinamento de uma rede convolucional separável de referência, exportação determinística de representações intermediárias (\texttt{features128}) e treinamento comparativo de quatro arquiteturas de cabeças classificadoras.
+A solução desenvolvida consiste em um fluxo computacional unificado e auditável para classificação supervisionada multiclasse nos nove conjuntos de dados de referência (MNIST, Fashion-MNIST, KMNIST, EMNIST Balanced, CIFAR-10, CIFAR-100 Coarse, SVHN, GTSRB e FER2013), disponibilizado publicamente no repositório principal \texttt{projeto-tcc-quantico} \cite{duda2026repoquantico}, em articulação com o repositório auxiliar de auditoria e triagem \texttt{teste-modelos-tcc} \cite{duda2026repotestes} e com o acervo externo de resultados e \textit{checkpoints} \cite{duda2026driveresultados} (detalhados na Seção~\ref{subsec:disponibilidade_codigo}). Esse fluxo integra padronização de entradas, divisão estratificada fixa, treinamento de uma rede convolucional separável de referência, exportação determinística de representações intermediárias (\texttt{features128}) e treinamento comparativo de quatro arquiteturas de cabeças classificadoras.
 
 Na campanha consolidada de \textbf{72 modelos} (nove bases de dados \(\times\) oito configurações por base, com semente única de otimização \texttt{seed=42}), avaliaram-se os seguintes quatro fluxos de execução:
 \begin{enumerate}
@@ -2063,7 +2063,7 @@ Com base nesse diagnóstico quantitativo do desequilíbrio amostral nas nove bas
 \subsection{Avaliação experimental dos modos de balanceamento e justificativa de \texttt{all\_raw}}
 \label{subsec:experimento_balanceamento_all_raw}
 
-Antes de fixar a política de dados da campanha principal de 72 modelos em \texttt{FP32} (Capítulo~\ref{cap:resultados}), conduziu-se um estudo experimental preliminar dedicado de \textbf{36 execuções} (9 bases \(\times\) 4 modos de balanceamento: \texttt{all\_raw}, \texttt{oversample}, \texttt{class\_weight} e \texttt{undersample}) sobre a arquitetura convolucional original (\texttt{SeparableConv2D + GroupNormalization + SiLU}). Cumpre destacar expressamente que essa triagem utilizou o protocolo de rastreamento rápido do repositório auxiliar (\textit{batch size} \(512\), padronização \texttt{zscore}, precisão mista \texttt{mixed\_float16}, máximo de \(100\) épocas com parada antecipada \textit{patience} \(= 10\), fator de aumento \texttt{extra\_fraction=2.0} com \texttt{flip\_lr=True} e \texttt{seed=42}), totalizando \textbf{2.486 épocas} e \textbf{88,86 horas} acumuladas; trata-se, portanto, de protocolo numérico distinto da campanha consolidada de 72 modelos em \texttt{FP32} e lote~128 descrita na Seção~\ref{sec:resultados_macro_f1}.
+Antes de fixar a política de dados da campanha principal de 72 modelos em \texttt{FP32} (Capítulo~\ref{cap:resultados}), conduziu-se um estudo experimental preliminar dedicado de \textbf{36 execuções} (9 bases \(\times\) 4 modos de balanceamento: \texttt{all\_raw}, \texttt{oversample}, \texttt{class\_weight} e \texttt{undersample}) sobre a arquitetura convolucional original (\texttt{SeparableConv2D + GroupNormalization + SiLU}). Cumpre destacar expressamente que essa triagem utilizou o protocolo de rastreamento rápido do repositório auxiliar \texttt{teste-modelos-tcc} \cite{duda2026repotestes} (\textit{batch size} \(512\), padronização \texttt{zscore}, precisão mista \texttt{mixed\_float16}, máximo de \(100\) épocas com parada antecipada \textit{patience} \(= 10\), fator de aumento \texttt{extra\_fraction=2.0} com \texttt{flip\_lr=True} e \texttt{seed=42}), totalizando \textbf{2.486 épocas} e \textbf{88,86 horas} acumuladas; trata-se, portanto, de protocolo numérico distinto da campanha consolidada de 72 modelos em \texttt{FP32} e lote~128 descrita na Seção~\ref{sec:resultados_macro_f1} \cite{duda2026repoquantico}.
 
 A Tabela~\ref{tab:resumo_modos_balanceamento} sintetiza o desempenho agregado por modo de balanceamento, enquanto a Tabela~\ref{tab:resultados_36_balanceamento} reporta todas as 36 execuções individuais. As Figuras~\ref{fig:balanceamento_macro_f1}, \ref{fig:balanceamento_tempo_treino} e~\ref{fig:balanceamento_delta_f1} ilustram visualmente o comportamento do Macro-F1 de teste (destacando a faixa crítica das três bases fortemente desbalanceadas com \(\text{IR} > 3\times\)), o tempo acumulado de treinamento por execução e as variações relativas (\(\Delta\) Macro-F1 em pontos percentuais) frente à distribuição natural \texttt{all\_raw}.
 
@@ -2478,6 +2478,16 @@ Visualização, imagem e telemetria & Matplotlib 3.10.9; Pillow 11.3.0; PyYAML 6
 }
 \legend{Fonte: Elaborado pelo autor (2026), com base nos inventários de pacotes dos ambientes de trabalho.}
 \end{table}
+
+\subsection{Disponibilidade de código-fonte e artefatos experimentais}
+\label{subsec:disponibilidade_codigo}
+
+Para assegurar transparência metodológica, auditoria independente e reprodutibilidade integral dos experimentos relatados neste TCC \cite{Wazlawick2020}, todo o código-fonte implementado pelo autor encontra-se organizado em dois repositórios públicos no GitHub, enquanto os artefatos volumosos gerados nas execuções (pesos treinados, representações intermediárias e registros brutos de telemetria) estão preservados em diretório público no Google Drive:
+\begin{enumerate}
+    \item \textbf{Repositório principal da campanha de 72 modelos (\texttt{projeto-tcc-quantico})} \cite{duda2026repoquantico}: contém o pipeline reproduzível do extrator convolucional em \texttt{FP32}, a exportação determinística dos vetores latentes \texttt{features128}, o treinamento das cabeças clássicas reduzidas (\texttt{Dense20} sobre imagens e \texttt{Dense20} vetorial em Linux e macOS), a implementação da cabeça híbrida paralela \(4 \times 5\) qubits nos simuladores locais PennyLane e Qiskit Aer, o monitoramento de normas de gradiente, o estudo de sensibilidade a ruído e \textit{shots} e a coleta de telemetria de execução. Disponível em: \url{https://github.com/Matheus-Sanchez/projeto-tcc-quantico};
+    \item \textbf{Repositório auxiliar de auditoria de dados e triagem clássica (\texttt{teste-modelos-tcc})} \cite{duda2026repotestes}: reúne os adaptadores e scripts de verificação de integridade das nove bases de dados (\path{configs/datasets.yaml} e \path{notebooks/dataset_inventory.ipynb}), a campanha preliminar de 36 execuções comparativas dos quatro modos de balanceamento (\texttt{all\_raw}, \texttt{oversample}, \texttt{class\_weight} e \texttt{undersample}, consolidada em \path{notebooks/training_complete_analysis.ipynb}) e os experimentos complementares de varredura de lote e quantização. Disponível em: \url{https://github.com/Matheus-Sanchez/teste-modelos-tcc};
+    \item \textbf{Acervo externo de resultados, \textit{checkpoints} e telemetria (Google Drive)} \cite{duda2026driveresultados}: armazena integralmente os resultados brutos e consolidados das campanhas experimentais que excedem o escopo do versionamento de código no Git, incluindo os \textit{checkpoints} selecionados (\texttt{best.keras}), matrizes de métricas e predições de teste, tensores exportados \texttt{features128}, artefatos de calibração e explicabilidade (Grad-CAM e oclusão \(8 \times 8\)) e séries históricas de telemetria de hardware (Windows, Linux/WSL2 e macOS/\texttt{macmon}). Disponível em: \url{https://drive.google.com/drive/folders/1D2BQv0lem45R3yzijR8luQeFRGty8LmZ?usp=sharing}.
+\end{enumerate}
 
 \section{Riscos e limitações metodológicas}
 
@@ -2938,7 +2948,7 @@ As principais contribuições científicas e de engenharia deste trabalho para a
     \item \textbf{Controle metodológico de gargalo dimensional (\texttt{Dense20}) e distinção paramétrica}: demonstração empírica de que atribuir ganhos frente à CNN original sem um controle clássico de mesma dimensão (\(n=20\)) pode gerar falsos positivos arquiteturais, esclarecendo ainda a diferença entre pesos treinados na etapa e pesos totais necessários na cadeia de inferência;
     \item \textbf{Auditoria de calibração, incerteza bayesiana e explicabilidade espacial}: integração de métricas de risco probabilístico (\textit{ECE}, \textit{NLL}, Brier) \cite{guo2017calibration,brier1950verification}, \(1.336\) intervalos de credibilidade bayesianos por classe \cite{wang2019bayestest}, 576 mapas Grad-CAM \cite{selvaraju2020gradcam} e testes de oclusão causal em grade \(8 \times 8\) \cite{zeiler2014visualizing}, demonstrando empiricamente o baixo alinhamento (\(\rho = 0{,}002\)) entre gradientes em camadas profundas e perturbações de entrada \cite{adebayo2018sanity};
     \item \textbf{Caracterização multiplataforma de custo operacional, melhor época e telemetria energética}: medição sistemática das razões temporais entre ambientes (iMac M4 \(1{,}82\times\) mais rápido que Windows no PennyLane, \(1{,}36\times\) no Qiskit e \(1{,}87\times\) sobre Linux no controle vetorial) e entre simuladores (PennyLane \(2{,}00\times\) mais rápido no Windows e \(2{,}68\times\) no Mac), auditoria dos 72 \textit{checkpoints} \texttt{best.keras} e trajetórias de métricas por tempo (\(150{,}04~\text{h}\) até o pico frente a \(503{,}66~\text{h}\) nos 36 híbridos), acompanhada de telemetria unificada de CPU, RSS, GPU RTX A2000, GPU Apple AGX, I/O de disco e sensores térmicos/energéticos \texttt{macmon} no Apple Silicon M4;
-    \item \textbf{Auditoria crítica de integridade de partições e literatura}: identificação transparente das dependências sequenciais no GTSRB (\(3.990/5.876\) amostras de teste em \textit{tracks} do treino) \cite{stallkamp2012gtsrb}, das duplicatas exatas e conflitos de rótulo no FER2013 (\(378/5.382\) no teste e 57 grupos conflitantes) e de inconsistências metodológicas em artigos correlatos \cite{Wazlawick2020}.
+    \item \textbf{Auditoria crítica de integridade de partições, literatura e reprodutibilidade aberta}: identificação transparente das dependências sequenciais no GTSRB (\(3.990/5.876\) amostras de teste em \textit{tracks} do treino) \cite{stallkamp2012gtsrb}, das duplicatas exatas e conflitos de rótulo no FER2013 (\(378/5.382\) no teste e 57 grupos conflitantes), de inconsistências metodológicas em artigos correlatos \cite{Wazlawick2020} e disponibilização pública dos repositórios de código-fonte (\texttt{projeto-tcc-quantico} e \texttt{teste-modelos-tcc}) e do acervo completo de resultados e telemetria \cite{duda2026repoquantico,duda2026repotestes,duda2026driveresultados}.
 \end{enumerate}
 
 \section{Limitações e trabalhos futuros}
@@ -2960,96 +2970,5 @@ Com base nas evidências e restrições auditadas ao longo do estudo, delineiam-
 \postextual
 
 \bibliography{tcc_math}
-
-% ---------------------------------------------------------------
-% APÊNDICES
-% ---------------------------------------------------------------
-\begin{apendicesenv}
-\partapendices
-
-\chapter{Mapeamento Bibliográfico Preliminar e Lista dos Registros Levantados}
-\label{ap:matriz_revisao}
-
-Este apêndice documenta o registro do mapeamento bibliográfico preliminar mencionado na Seção~2.1 e preserva a lista integral dos 28 registros da amostra anterior (19 clássicos, rotulados de C01 a C19, e 9 quânticos/híbridos, rotulados de Q01 a Q09), acrescida dos estudos já citados no texto e dos candidatos adicionais identificados na conferência por conjunto de dados \cite{Wazlawick2020}.
-
-\section{Resumo do funil preliminar automatizado}
-
-No levantamento preliminar automatizado orientado aos conjuntos de dados (recorte 2021--2026, publicações em inglês), foram registradas:
-\begin{itemize}
-    \item \textbf{Ocorrências brutas coletadas}: 5.925 registros;
-    \item \textbf{Grupos únicos após agrupamento de duplicatas}: 3.297 grupos;
-    \item \textbf{Triagem preliminar automatizada}: 1.025 grupos sinalizados automaticamente como candidatos e 2.272 grupos excluídos automaticamente (sujeitos a limitações de disponibilidade de resumos nos metadados exportados e à verificação humana de elegibilidade).
-\end{itemize}
-
-\section{Quadro de rastreabilidade dos 28 registros da amostra anterior e candidatos adicionais}
-
-O Quadro~\ref{tab:apendice_28_referencias} preserva a identificação dos 28 registros da amostra preliminar (C01--C19 e Q01--Q09) e dos candidatos complementares verificados, indicando a base de dados associada, o Identificador de Objeto Digital (DOI) e a situação de conferência e citação neste TCC. Conforme diretriz de integridade bibliográfica, o registro \textbf{C06} não foi localizado nas bases oficiais durante a conferência e, portanto, não foi citado no corpo do texto.
-
-{\footnotesize
-\begin{longtable}{p{1.2cm}p{4.6cm}p{2.4cm}p{6.0cm}}
-\caption{Rastreabilidade dos 28 registros da amostra preliminar e dos estudos candidatos adicionais.}
-\label{tab:apendice_28_referencias} \\
-\toprule
-\textbf{ID} & \textbf{Autores, ano e título / referência} & \textbf{Base(s) associada(s)} & \textbf{DOI e situação na revisão do TCC} \\
-\midrule
-\endfirsthead
-\multicolumn{4}{c}{{\tablename\ \thetable{} -- continuação da página anterior}} \\
-\toprule
-\textbf{ID} & \textbf{Autores, ano e título / referência} & \textbf{Base(s) associada(s)} & \textbf{DOI e situação na revisão do TCC} \\
-\midrule
-\endhead
-\midrule \multicolumn{4}{r}{{Continua na próxima página}} \\ \bottomrule
-\endfoot
-\bottomrule
-\endlastfoot
-\multicolumn{4}{p{14.2cm}}{\textbf{Bloco A: Estudos clássicos da amostra preliminar (19 registros: C01--C19)}} \\
-\midrule
-C01 & Tanveer; Khan; Kyung (2021): \textit{Fine-tuning DARTS for image classification} \cite{tanveer2021darts} & CIFAR-10, CIFAR-100, Fashion-MNIST & \path{10.1109/ICPR48806.2021.9412221}. Conferido (97,52\% CIFAR-10, 84,10\% CIFAR-100, 96,91\% Fashion-MNIST; 1 \textit{GPU-day} de busca). \\
-C02 & Khanday; Dadvandipour; Lone (2021): \textit{Effect of filter sizes on image classification in CNN} \cite{khanday2021filter} & Fashion-MNIST, CIFAR-10 & \path{10.11591/ijai.v10.i4.pp872-878}. Conferido e detalhado na Tabela~\ref{tab:correlatos_classicos_9_bases}. \\
-C03 & Nocentini et al. (2022): \textit{Image classification using multiple CNNs on Fashion-MNIST} \cite{nocentini2022fashionmnist} & Fashion-MNIST & \path{10.3390/s22239544}. Conferido (MCNN15: 94,04\% nos resultados vs.\ 94,09\% na discussão/conclusão). \\
-C04 & Mukhamediev (2024): \textit{State-of-the-art results with the Fashion-MNIST dataset} \cite{mukhamediev2024fashionmnist} & Fashion-MNIST & \path{10.3390/math12203174}. Citado via metadados; arquivo integral pendente no acervo local. \\
-C05 & Clanuwat et al. (2018): \textit{Deep Learning for Classical Japanese Literature} \cite{clanuwat2018kmnist} & KMNIST & \path{10.48550/arXiv.1812.01718}. Fonte original da base KMNIST (98,83\% média por classe); conferida. \\
-C06 & Shen; Yang; Zhang (2022): \textit{Sparsity wins: Replace one layer by N+1 layers} & KMNIST (amostra) & \textbf{Não localizado nesta conferência}: não citado no texto até identificação da publicação. \\
-C07 & Kabir et al. (2023): \textit{SpinalNet: Deep Neural Network With Gradual Input} \cite{kabir2023spinalnet} & MNIST, KMNIST, EMNIST Balanced, CIFAR & \path{10.1109/TAI.2022.3185179}. Conferido e detalhado na Tabela~\ref{tab:correlatos_classicos_9_bases} (inclui VGG-19 Spinal FC em CIFAR-10/100). \\
-C08 & Abosamra; Oqaibi (2021): \textit{An optimized deep residual network with a depth concatenated block} \cite{abosamra2021optimized} & EMNIST & \path{10.32604/cmc.2021.015318}. Conferido (95,91\% \textit{Letters} e 90,90\% \textit{Balanced} individual; 95,98\% e 91,06\% em comitê). \\
-C09 & Chen (2023): \textit{Handwritten Text Classification Based on CNN} \cite{chen2023handwritten} & EMNIST Balanced & \path{10.54097/hset.v34i.5372}. Conferido (resultado de validação: 89,36\%). \\
-C10 & He et al. (2016): \textit{Deep Residual Learning for Image Recognition} \cite{he2016resnet} & CIFAR-10 / Geral & \path{10.1109/CVPR.2016.90}. Conferido (ResNet-110 no CIFAR-10 com 6,43\% de erro e média \(6{,}61 \pm 0{,}16\%\); ResNet-1202 com 7,93\%; comitê ImageNet com 3,57\% top-5). \\
-C11 & Huang et al. (2017): \textit{Densely Connected Convolutional Networks} \cite{huang2017densenet} & SVHN, CIFAR & \path{10.1109/CVPR.2017.243}. Conferido e detalhado para SVHN na Tabela~\ref{tab:correlatos_classicos_9_bases}. \\
-C12 & Cubuk et al. (2019): \textit{AutoAugment: Learning Augmentation Strategies from Data} \cite{cubuk2019autoaugment} & CIFAR, SVHN & \path{10.1109/CVPR.2019.00020}. Conferido (1,5\% de erro no CIFAR-10; 1,0\% no SVHN; 83,5\% top-1 no ImageNet; transferência reduzindo erro para 5,2\% em Stanford Cars). \\
-C13 & Registro da amostra (2026): \textit{Investigating hierarchical grouping in CNNs with data-driven superclass construction} & CIFAR-100 (agrupamento próprio) & \path{10.1587/nolta.17.640}. Constrói superclasses orientadas a dados, não o protocolo oficial de agrupamento amplo; pendente de leitura integral. \\
-C14 & Registro da amostra (2022): \textit{CDTNet: Improved Image Classification Method Using Standard, Dilated and Transposed Convolutions} & CIFAR / Geral & \path{10.3390/app12125984}. Registro preliminar pendente de conferência integral de protocolo. \\
-C15 & Registro da amostra (2022): \textit{ThreshNet: An Efficient DenseNet Using Threshold Mechanism to Reduce Connections} & CIFAR / SVHN & \path{10.1109/access.2022.3196492}. Registro preliminar pendente de conferência integral. \\
-C16 & An; Yang; Zhang (2024): \textit{A lightweight network architecture for traffic sign recognition based on enhanced LeNet-5} \cite{an2024lenet5gtsrb} & GTSRB & \path{10.3389/fnins.2024.1431033}. Conferido (\(32 \times 32\) cinza, 414.443 parâmetros, 97,53\% rotulado como \texttt{val\_accuracy} na Tab.~8 e teste na Tab.~9). \\
-C17 & Wei et al. (2024): \textit{A lightweight network for traffic sign recognition based on multi-scale feature and attention} \cite{wei2024lightweightgtsrb} & GTSRB & \path{10.1016/j.heliyon.2024.e26182}. Conferido (ConvNeSe: 99,99\% na verificação 7:3 em \(224 \times 224\); precisão, revocação e F1 a partir de \(0{,}980\); 26,87M parâmetros e 4,46G FLOPs na Tab.~5, sem tempos de inferência). \\
-C18 & Li et al. (2021): \textit{Auto-FERNet: A Facial Expression Recognition Network With Architecture Search} \cite{li2021autofernet} & FER2013 & \path{10.1109/tnse.2021.3083739}. Detalhado na Tabela~\ref{tab:correlatos_classicos_9_bases} (arquivo integral pendente no acervo local). \\
-C19 & Registro da amostra (2021): \textit{Facial Expression Recognition Using Multi-deep CNN Encoders with SVMs} & FER2013 & \path{10.18178/ijmlc.2021.11.5.1059}. Registro preliminar pendente de conferência integral. \\
-\midrule
-\multicolumn{4}{p{14.2cm}}{\textbf{Bloco B: Estudos quânticos e híbridos da amostra preliminar (9 registros: Q01--Q09)}} \\
-\midrule
-Q01 & Zhao; Shi; Li (2024): \textit{QKSAN: A Quantum Kernel Self-Attention Network} \cite{zhao2024qksan} & MNIST, Fashion-MNIST (binário 0 vs. 1) & \path{10.1109/tpami.2024.3434974}. Conferido (99\% MNIST e 98,05\% Fashion-MNIST com PCA-8 e 1.000/100 amostras). \\
-Q02 & Bokhan et al. (2022): \textit{Multiclass classification using QCNNs with hybrid learning} \cite{bokhan2022qcnn,bokhan2022corrigendum} & MNIST (4 classes), Fashion-MNIST (4 classes) & \path{10.3389/fphy.2022.1069985} (e corrigenda de 2023 \path{10.3389/fphy.2022.1112211}). Conferido nos dois recortes de 4 classes por base (\(16 \times 16\)). \\
-Q03 & Easom-McCaldin et al. (2024): \textit{Efficient Quantum Image Classification Using Single Qubit Encoding} \cite{easommccaldin2024singlequbit} & MNIST / Fashion-MNIST & \path{10.1109/tnnls.2022.3179354}. Conferido (94,6\% e 95,8\% no MNIST binário, 89,5\% no Fashion-MNIST binário e 72,1\% no MNIST de 3 classes). \\
-Q04 & Registro da amostra (2022): \textit{Quantum Dilated Convolutional Neural Networks} & MNIST / Fashion-MNIST & \path{10.1109/access.2022.3152213}. Registro preliminar pendente de conferência integral. \\
-Q05 & Song et al. (2024): \textit{A resource-efficient quantum convolutional neural network} \cite{song2024resourceefficient} & Fashion-MNIST (10 classes) & \path{10.3389/fphy.2024.1362690}. Conferido (média de 92,59\%, faixa de 92,20\% a 92,94\%, complexidade teórica). \\
-Q06 & Registro da amostra (2025): \textit{An Interpretable Quantum Adjoint Convolutional Layer for Image Classification} & MNIST / Fashion-MNIST & \path{10.1109/tcyb.2025.3567090}. Registro preliminar pendente de conferência integral. \\
-Q07 & Shi et al. (2025): \textit{QSAN: A Near-Term Achievable Quantum Self-Attention Network} \cite{shi2025qsan} & MNIST (binário 0 vs. 1) & \path{10.1109/tnnls.2024.3504828}. Conferido (100\% em imagens \(4 \times 4\) com 50 amostras de treino e 30 de teste por classe). \\
-Q08 & Riaz et al. (2023): \textit{Accurate Image Multi-Class Classification Neural Network Model with Quantum Entanglement Approach} \cite{riaz2023nnqe} & MNIST, CIFAR-10, GTSRB & \path{10.3390/s23052753}. Conferido (CIFAR-10 e GTSRB convertidos para escala de cinza; baseline totalmente conectado). \\
-Q09 & Dong; Wu (2025): \textit{Hybrid quantum neural network based on weight remapping and its applications} \cite{dong2025weightremapping} & KMNIST (binário) & \path{10.1088/1402-4896/ad9ae1}. Conferido resumo (tarefa binária); pendente texto integral. \\
-\midrule
-\multicolumn{4}{p{14.2cm}}{\textbf{Bloco C: Estudos já citados no TCC e novos candidatos identificados na conferência por base}} \\
-\midrule
-Adic.~1 & Long et al. (2025): \textit{Hybrid Quantum-Classical-Quantum CNNs} \cite{long2025qcqcnn} & MNIST (3 vs. 5), Fashion-MNIST (binário) & \path{10.1038/s41598-025-13417-1}. Já citado no TCC; conferida Tabela 1 e diferença de tamanho de lote (1 vs. 4). \\
-Adic.~2 & Daka; Bhattacharyya (2026): \textit{A novel QCNN framework for pixelated colour images} \cite{daka2026noqcnn} & Sintético (\(4 \times 4\) binário; \(8 \times 8\) PCA-16 em 6 classes) & \path{10.1038/s41598-026-45140-w}. Conferido PDF integral (16 qubits, COBYLA, sem CNN intermediária; 89,7\% vs.\ 100\% em \(4 \times 4\); 82,05\% vs.\ 40,00\% em 50 épocas e 86,67\% da CNN em 100 épocas no Apêndice~B). \\
-Adic.~3 & Henderson et al. (2020): \textit{Quanvolutional Neural Networks} \cite{henderson2020quanvolutional} & MNIST (conceitual) & \path{10.1007/s42484-020-00012-y}. Fonte conceitual de filtros quanvolucionais. \\
-Adic.~4 & Guo et al. (2018): \textit{CNN-RNN: a large-scale hierarchical image classification framework} \cite{guo2018cnnrnn} & CIFAR-100 Coarse (20 superclasses) & \path{10.1007/s11042-017-5443-x}. Conferido (88,23\% vs.\ 85,38\% nas 20 superclasses; 20,86\% de erro nas 100 classes finas). \\
-Adic.~5 & Riaz et al. (2026): \textit{Quantum-Enhanced Neural Network on EMNIST} \cite{riaz2026emnist} & EMNIST (47 classes) & \path{10.47852/bonviewJDSIS52024231}. Detalhado na Tabela~\ref{tab:correlatos_quanticos_9_bases}; pendente PDF local e com divergência de título associado ao DOI. \\
-Adic.~6 & Kong et al. (2026): \textit{CQNAS: Convolutional quantum hybrid neural network architecture search} \cite{kong2026cqnas} & CIFAR-10, SVHN & \path{10.1016/j.neucom.2026.133236}. Título atualizado conforme DOI; pendente extração do texto integral para SVHN. \\
-Adic.~7 & Alsubai et al. (2024): \textit{Quantum-enhanced ResNet-18 for facial expression recognition} \cite{alsubai2024quantumfer} & FER2013 & \path{10.3389/fncom.2024.1435956}. Ressalva de contagem amostral, pendente PDF local e com divergência de título associado ao DOI. \\
-\end{longtable}
-\vspace{-0.4\baselineskip}
-\legend{Fonte: Elaborado pelo autor (2026), com base na conferência dos metadados e publicações originais.}
-}
-
-\end{apendicesenv}
 
 \end{document}
