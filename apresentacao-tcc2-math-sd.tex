@@ -1110,24 +1110,24 @@
   \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
-% 46b - SENSORES FÍSICOS E ENERGIA MULTIPLATAFORMA (WSL2, WINDOWS E iMac M4)
-\begin{frame}{Sensores físicos e energia: WSL2, Windows e iMac M4}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.61\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{slides/fig_48_mac_hardware_sensores_macmon_slide.png}
-    \end{column}
-    \begin{column}{0.37\textwidth}
-      \begin{block}{Três regimes eletrotérmicos}
-        \begin{itemize}\setlength{\itemsep}{4pt}
-          \item \textbf{WSL2 (RTX ativa):} CNN 34,1 W / 53,1~$^\circ$C (853 Wh); D20 img.\ 49,0 W / 66,2~$^\circ$C (156 Wh); 2,6--2,8 GiB VRAM
-          \item \textcolor{badred}{\textbf{Win 11 (PQC):}} 317--695 núcl.$\cdot$h CPU; RTX em repouso ($\sim$8,6 W / 33~$^\circ$C) drena só em \textit{idle} 877--1.733 Wh
-          \item \textcolor{okgreen}{\textbf{iMac M4*:}} CPU 15,2 W / 88--89~$^\circ$C (3,39 GHz); PL 947 Wh* vs.\ QK 2.333 Wh* (2,46$\times$)
-        \end{itemize}
-      \end{block}
-    \end{column}
-  \end{columns}
-  \fonte{Elaborado pelo autor (2026). *No macOS: 1 ép.\ complementar (A--C) e projeção 100 ép.\ (D).}
+% 46b - SENSORES FÍSICOS RESUMIDOS (9 BASES): POTÊNCIA E TEMPERATURA
+\begin{frame}{Sensores físicos (9 bases): potência e temperatura}
+  \centering
+  \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{slides/fig_48_sensores_potencia_temp_resumo_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{WSL2 (RTX ativa):} D20 img.\ 49,0~W / 66,2~$^\circ$C e CNN 34,1~W / 53,1~$^\circ$C \,|\, \textbf{\color{badred}Win 11 (PQC):} CPU 317--695 núcl.$\cdot$h e RTX em repouso ($\sim$8,6~W / 33~$^\circ$C) \,|\, \textbf{\color{okgreen}iMac M4*:} CPU 15,2~W / 88--89~$^\circ$C (3,39~GHz).}
+  \fonte{Elaborado pelo autor (2026). *No macOS: 1 época complementar via \texttt{macmon} (detalhe por base em A7--A8).}
+\end{frame}
+
+% 46c - SENSORES FÍSICOS RESUMIDOS (9 BASES): MEMÓRIA GRÁFICA E ENERGIA
+\begin{frame}{Memória gráfica e energia (100 ép.\ vs.\ \texttt{best.keras})}
+  \centering
+  \includegraphics[width=\textwidth,height=0.59\textheight,keepaspectratio]{slides/fig_48_sensores_vram_energia_resumo_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{WSL2:} CNN 853/784~Wh vs.\ D20 img.\ 156/116~Wh ($5{,}5\times$ menor) \,|\, \textbf{\color{badred}Win 11:} só o \textit{idle} da RTX drena 877--1.733~Wh \,|\, \textbf{\color{okgreen}iMac M4*:} PL 947/283~Wh* vs.\ QK 2.333/694~Wh* ($2{,}46\times$; AGX 0,07~GiB*).}
+  \fonte{Elaborado pelo autor (2026). *No macOS: memória unificada \texttt{ioreg} (1 ép.) e energia projetada (detalhe por base em A9--A10).}
 \end{frame}
 
 % 47 - TELEMETRIA COMPLEMENTAR NO iMac M4
@@ -1381,6 +1381,46 @@
       \end{tabular}}
     \end{column}
   \end{columns}
+\end{frame}
+
+% A7 - POTÊNCIA POR BASE (SEPARADO)
+\begin{frame}{Apoio A7: potência física média por conjunto de dados}
+  \centering
+  \includegraphics[width=\textwidth,height=0.63\textheight,keepaspectratio]{slides/fig_48_sensores_potencia_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{Por base:} \texttt{Dense20 imagem} atinge 60,5--61,6~W nas 8 bases $64\times 64$ (31,4~W no GTSRB $128\times 128$); RTX fica em $\sim$8,6~W no Win~11 e CPU M4 em $\sim$15,2~W*.}
+  \fonte{Elaborado pelo autor (2026).}
+\end{frame}
+
+% A8 - TEMPERATURA POR BASE (SEPARADO)
+\begin{frame}{Apoio A8: temperatura operacional média por conjunto de dados}
+  \centering
+  \includegraphics[width=\textwidth,height=0.63\textheight,keepaspectratio]{slides/fig_48_sensores_temperatura_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{Por base:} RTX ativa em 53,1--66,2~$^\circ$C no WSL2 (pico 77,0~$^\circ$C), fria em 32,4--33,0~$^\circ$C no Win~11 e CPU Apple M4 regulada em 87,6--89,0~$^\circ$C* (3,39~GHz).}
+  \fonte{Elaborado pelo autor (2026).}
+\end{frame}
+
+% A9 - MEMÓRIA GRÁFICA POR BASE (SEPARADO)
+\begin{frame}{Apoio A9: memória gráfica em uso por conjunto de dados}
+  \centering
+  \includegraphics[width=\textwidth,height=0.63\textheight,keepaspectratio]{slides/fig_48_sensores_memoria_grafica_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{Por base:} 2,60--2,82~GiB de VRAM ativa no WSL2 e 1,93--2,12~GiB retidos no Win~11, frente a apenas 0,07~GiB* ($\sim$68,5~MiB) na memória unificada AGX do iMac M4.}
+  \fonte{Elaborado pelo autor (2026).}
+\end{frame}
+
+% A10 - ENERGIA EM 100 ÉPOCAS POR BASE (SEPARADO)
+\begin{frame}{Apoio A10: energia acumulada em 100 épocas por conjunto de dados}
+  \centering
+  \includegraphics[width=\textwidth,height=0.63\textheight,keepaspectratio]{slides/fig_48_sensores_energia_100ep_slide.png}
+  \vspace{0.02cm}
+
+  {\scriptsize\color{senacblue}\textbf{Destaques por base:} GTSRB domina a \texttt{CNN FP32} (282~Wh); EMNIST lidera nos híbridos (571~Wh \textit{idle} no Win QK e 481~Wh* no Mac QK; Mac PL reduz $2{,}46\times$).}
+  \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
 \end{document}

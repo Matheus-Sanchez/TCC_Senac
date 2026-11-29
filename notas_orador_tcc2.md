@@ -65,14 +65,14 @@ Arquivos dos slides: [apresentacao-tcc2-math-sd.tex](file:///G:/repos/TCC/templa
 
 ---
 
-## Slides de apoio no Apêndice (A1–A7) e respostas prontas para arguição
+## Slides de apoio no Apêndice (A1–A10) e respostas prontas para arguição
 
 | Pergunta / Tópico | Resposta curta e slide de apoio |
 |---|---|
 | **Sobreamostragem e subamostragem (A1)** | Ilustração das estratégias de balanceamento de Silva (2025) que embasam o experimento de 36 execuções da Seção 3.4. |
 | **Calibração e confiança nos erros (A2)** | No FER2013, `CNN FP32` (`label smoothing`) tem ECE `2,08%` e `42,76%` de confiança nos erros; sobre `features128` congeladas sem *temperature scaling*, `Vet Mac` sobe para ECE `31,43%` (`75,45%` nos erros) e `PQC Mac PL` para ECE `36,62%` (`82,82%` nos erros). |
 | **Gradientes e ruído/*shots* (A3)** | MNIST decai naturalmente de `0,13` para `10⁻⁷`; FER2013 segue ativo (`0,043–0,113`) até a época 100. Sob ruído de canal até `2,0` (fidelidade `0,51`) e `256` *shots*, a variação típica em Macro-F1 é `< 0,10 p.p.` (máx. `−0,38 p.p.` no CIFAR-10). |
-| **Telemetria multiplataforma (WSL2 × Windows × macOS)** | No WSL2 convolucional, a RTX A2000 opera ativa (`34,05 W` / `53,1 °C` / `853,3 Wh` na CNN FP32 e `49,00 W` / `66,2 °C` / `155,6 Wh` em `Dense20 imagem`, `2,60–2,82 GiB` VRAM); no Windows 11 quântico (`317,1` e `694,7 núcleos·h` de CPU), a RTX fica ociosa (`~8,6 W` / `32–33 °C`), mas só seu *idle* ao longo de `100–200 h` drena `877–1.733 Wh`; já o iMac M4 foi `1,82×` (PL) e `1,36×` (QK) mais rápido com CPU estável em `~15,2 W` / `88–89 °C` (`3,39 GHz`), projetando `946,7 Wh*` no PennyLane vs. `2.332,7 Wh*` no Qiskit (`2,46×` economia). |
+| **Sensores físicos e energia por base (A7–A10)** | Nos slides principais mostramos o resumo consolidado em dois painéis amplos (potência/temperatura e VRAM/energia `100 ép. vs. best.keras`), e nos apoios **A7 (potência)**, **A8 (temperatura)**, **A9 (memória gráfica)** e **A10 (energia em 100 épocas)** abrimos cada métrica separadamente nas 9 bases: no WSL2 a RTX A2000 opera ativa (`34,05 W` / `53,1 °C` / `853,3 Wh` na CNN FP32 — `282,1 Wh` só no GTSRB `128×128` — e `49,00 W` / `66,2 °C` / `155,6 Wh` em `Dense20 imagem`); no Windows 11 quântico (`317,1` e `694,7 núcleos·h` de CPU) só o *idle* da RTX (`~8,6 W` / `32–33 °C`) drena `877–1.733 Wh` (`570,9 Wh` no EMNIST); e no iMac M4 a CPU opera em `~15,2 W` / `88–89 °C` (`3,39 GHz`, `0,07 GiB*` AGX), projetando `946,7 Wh*` no PennyLane vs. `2.332,7 Wh*` no Qiskit (`2,46×` economia). |
 | **Por que não houve vantagem quântica?** | Diferenças vs. `Dense20` ficam entre `−0,44` e `+0,62 p.p.`, com uma semente e cabeças de parametrização diferente. |
 | **Por que 4 circuitos de 5 qubits?** | Um circuito de 20 qubits exige $2^{20}$ amplitudes por amostra: intratável para treinar nas 9 bases. Custo: sem emaranhamento entre ramos. |
 | **Por que Pauli-Y em vez de Pauli-Z?** | A medição configurada nos 4 circuitos (`circuit.txt` / `model_summary.txt`) extrai os 20 valores esperados do observável $\langle Y \rangle \in [-1, 1]$ antes da camada linear final. |
