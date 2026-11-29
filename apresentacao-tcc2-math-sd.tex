@@ -147,7 +147,7 @@
     \item \textbf{Fundamentação:} imagens, Macro-F1, CNNs, qubits, VQAs e HQNN-Parallel (Senokosov et al., 2024)
     \item \textbf{Trabalhos correlatos:} funil bibliográfico, estudos clássicos e híbridos nas 9 bases e lacuna
     \item \textbf{Desenvolvimento:} pipeline, 9 bases, \texttt{all\_raw}, 7 diagramas arquiteturais e 2 ambientes
-    \item \textbf{Resultados:} 72 modelos, controle \texttt{Dense20}, oclusão $8\times 8$, tempos e telemetria M4
+    \item \textbf{Resultados:} 72 modelos, controle \texttt{Dense20}, oclusão $8\times 8$, tempos e telemetria multiplataforma
     \item \textbf{Conclusão e apoio:} síntese integrada, contribuições, limitações e slides de apoio
   \end{enumerate}
 \end{frame}
@@ -1110,24 +1110,24 @@
   \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
-% 46b - SENSORES MACMON E ENERGIA NO iMac M4 (PROMOVIDO AO PRINCIPAL)
-\begin{frame}{Sensores \texttt{macmon} e energia no iMac M4}
+% 46b - SENSORES FÍSICOS E ENERGIA MULTIPLATAFORMA (WSL2, WINDOWS E iMac M4)
+\begin{frame}{Sensores físicos e energia: WSL2, Windows e iMac M4}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.59\textwidth}
+    \begin{column}{0.61\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{fig_48_mac_hardware_sensores_macmon.png}
+      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{slides/fig_48_mac_hardware_sensores_macmon_slide.png}
     \end{column}
-    \begin{column}{0.39\textwidth}
-      \begin{block}{Perfil eletrotérmico (M4)}
-        \begin{itemize}\setlength{\itemsep}{5pt}
-          \item \textbf{Potência CPU:} 15,22 W (PL) vs.\ 15,15 W (QK); GPU $\approx 0{,}00$ W
-          \item \textbf{Térmica / clock:} 89,0~$^\circ$C / 87,6~$^\circ$C; P-cores estáveis em 3,39 GHz (vs.\ 4,45 GHz clássico)
-          \item \textcolor{okgreen}{\textbf{Energia (100 ép.*):}} 946,7 Wh (PL) vs.\ 2.332,7 Wh (QK) --- economia projetada de 2,46$\times$
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Três regimes eletrotérmicos}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textbf{WSL2 (RTX ativa):} CNN 34,1 W / 53,1~$^\circ$C (853 Wh); D20 img.\ 49,0 W / 66,2~$^\circ$C (156 Wh); 2,6--2,8 GiB VRAM
+          \item \textcolor{badred}{\textbf{Win 11 (PQC):}} 317--695 núcl.$\cdot$h CPU; RTX em repouso ($\sim$8,6 W / 33~$^\circ$C) drena só em \textit{idle} 877--1.733 Wh
+          \item \textcolor{okgreen}{\textbf{iMac M4*:}} CPU 15,2 W / 88--89~$^\circ$C (3,39 GHz); PL 947 Wh* vs.\ QK 2.333 Wh* (2,46$\times$)
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \fonte{Elaborado pelo autor (2026).}
+  \fonte{Elaborado pelo autor (2026). *No macOS: 1 ép.\ complementar (A--C) e projeção 100 ép.\ (D).}
 \end{frame}
 
 % 47 - TELEMETRIA COMPLEMENTAR NO iMac M4
