@@ -894,30 +894,14 @@
   \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
-% 37 - GRÁFICO DOS DELTAS
-\begin{frame}{Quanto o híbrido difere? ($\Delta$ em pontos percentuais)}
+% 37 - VARIAÇÃO DE MACRO-F1: DENSE20 VS. CNN (FIGURA 47 DO TCC)
+\begin{frame}{Variação de Macro-F1: cabeças \texttt{Dense20} vs.\ CNN de origem}
   \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      ybar, bar width=6.5pt, width=0.96\textwidth, height=0.58\textheight,
-      ymin=-0.55, ymax=0.90, ylabel={$\Delta$ Macro-F1 (p.p.)},
-      symbolic x coords={MNIST,F-MN,KMN,EMNIST,CIF10,C100C,SVHN,GTSRB,FER13},
-      xtick=data, tick label style={font=\footnotesize}, label style={font=\footnotesize},
-      ymajorgrids=true, grid style={dashed,gray!40},
-      legend style={at={(0.5,1.03)},anchor=south,legend columns=-1,draw=none,font=\footnotesize}
-    ]
-      \addplot[fill=senacblue,draw=senacblue] coordinates {
-        (MNIST,0.321)(F-MN,-0.021)(KMN,-0.001)(EMNIST,0.755)(CIF10,0.203)(C100C,-0.341)(SVHN,0.546)(GTSRB,0.225)(FER13,0.361)
-      };
-      \addplot[fill=senacorange,draw=senacorange] coordinates {
-        (MNIST,0.080)(F-MN,-0.156)(KMN,0.000)(EMNIST,-0.168)(CIF10,-0.069)(C100C,-0.442)(SVHN,0.067)(GTSRB,-0.043)(FER13,0.620)
-      };
-      \legend{Híbrido $-$ CNN original, Híbrido $-$ Dense20}
-    \end{axis}
-  \end{tikzpicture}
-  \vspace{0.05cm}
-  {\footnotesize\bfseries\color{senacblue}Frente à CNN: média +0,23 p.p.\ \;|\; Frente ao Dense20: média $-0{,}01$ p.p.\ (16/36 positivos e 20/36 negativos nos pares).}
-  \fonte{Elaborado pelo autor (2026).}
+  \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{figura_10_dense_deltas.png}
+  \vspace{0.04cm}
+
+  {\footnotesize\color{senacblue}\textbf{Gargalo clássico (\texttt{Dense20} $-$ CNN):} ganhos em EMNIST ($+0{,}91$ a $+1{,}12$~p.p.) e SVHN ($+0{,}48$ a $+0{,}73$~p.p.); média $+0{,}24$~p.p.\ no controle vetorial.}
+  \fonte{Elaborado pelo autor (2026) --- Figura 47 do TCC.}
 \end{frame}
 
 % 38 - PAPEL DO CONTROLE Dense20
@@ -941,29 +925,14 @@
   \end{itemize}
 \end{frame}
 
-% 39 - COMPLEXIDADE DO DOMÍNIO
-\begin{frame}{Complexidade do domínio governa o desempenho}
+% 39 - VARIAÇÃO PAREADA: 36 HÍBRIDOS VS. VETORIAL (FIGURA 49 DO TCC)
+\begin{frame}{Variação pareada: 36 híbridos vs.\ controle \texttt{Dense20} vetorial}
   \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      xbar, bar width=7pt, width=0.88\textwidth, height=0.52\textheight,
-      xmin=0, xmax=112, xlabel={Macro-F1 do híbrido (\%)},
-      symbolic y coords={CIFAR-100C,FER2013,CIFAR-10,EMNIST,F-MNIST,SVHN,KMNIST,MNIST},
-      ytick=data, tick label style={font=\footnotesize}, label style={font=\footnotesize},
-      nodes near coords, every node near coord/.append style={font=\footnotesize},
-      xmajorgrids=true, grid style={dashed,gray!40}
-    ]
-      \addplot[fill=senacblue,draw=senacblue] coordinates {
-        (47.1,CIFAR-100C)(48.5,FER2013)(73.3,CIFAR-10)(88.5,EMNIST)(91.9,F-MNIST)(92.6,SVHN)(98.6,KMNIST)(99.3,MNIST)
-      };
-    \end{axis}
-  \end{tikzpicture}
-  \vspace{0.05cm}
-  \begin{itemize}\footnotesize
-    \item \textbf{Amplitude estreita por base:} 0,085 p.p.\ (KMNIST) a 1,124 p.p.\ (EMNIST) --- \texttt{features128} governam o teto preditivo
-    \item \textbf{Domínios difíceis:} CIFAR-100 Coarse (5 classes finas/superclasse) e FER2013 (desgosto com 82 amostras no teste)
-  \end{itemize}
-  \fonte{Elaborado pelo autor (2026).}
+  \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{figura_16_quantico_deltas.png}
+  \vspace{0.04cm}
+
+  {\footnotesize\color{senacblue}\textbf{36 pares ($\Delta$ Híbrido $-$ Vetorial):} faixa estreita de $-0{,}449$~p.p.\ (CIFAR-100 Coarse) a $+0{,}620$~p.p.\ (FER2013); média $-0{,}01$~p.p.\ e desvio PL vs.\ QK $< 0{,}05$~p.p.}
+  \fonte{Elaborado pelo autor (2026) --- Figura 49 do TCC.}
 \end{frame}
 
 % 40 - GTSRB: INTERPRETAÇÃO CAUTELOSA
@@ -1015,38 +984,84 @@
   \fonte{Elaborado pelo autor (2026), com base em Selvaraju et al.\ (2020), Zeiler e Fergus (2014) e Adebayo et al.\ (2018).}
 \end{frame}
 
-% 42 - PAINÉIS CAUSAIS RGB
-\begin{frame}{Painéis causais de oclusão: domínios RGB}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
+% 42a - PAINEL CAUSAL RGB: GTSRB (FIGURA 55 DO TCC)
+\begin{frame}{Painel causal de oclusão (RGB): GTSRB (\texttt{gtsrb\_07})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.59\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{painel_oclusao_gtsrb_07_media.png}\\[4pt]
-      {\footnotesize \texttt{gtsrb\_07} (cl.\ 3, média): CNN/Vet acertam (3--6/64); D20 prevê cl.\ 25; Híbridos cl.\ 10 (10--15/64, até $+9{,}02$).}
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{painel_oclusao_gtsrb_07_media.png}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{painel_oclusao_cifar100_coarse_01_desfoque.png}\\[4pt]
-      {\footnotesize \texttt{cifar100\_01} (\textit{insects}, desfoque): 8 acertam; CNN/Vet 0/64; D20 2/64; Híbridos 3/64 p/ \textit{flowers} ($+1{,}51$).}
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Leitura causal ($2\times 2$ vs.\ $2\times 2$)}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textbf{Entrada (cl.\ real 3):} oclusão $8\times 8$ pela média constante da imagem
+          \item \textcolor{okgreen}{\textbf{A. Clássicos:}} CNN ($3/64$) e Vetoriais ($6/64$) acertam cl.\ 3; D20 img.\ prevê cl.\ 25 ($13/64$, $+5{,}11$)
+          \item \textcolor{badred}{\textbf{B. Quânticos:}} os 4 PQCs preveem cl.\ 10 com foco no símbolo ($10/64$ e $+7{,}85$ no Win; $15/64$ e $+9{,}02$ no Mac)
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
-  \fonte{Elaborado pelo autor (2026).}
+  \fonte{Elaborado pelo autor (2026) --- Figura 55 do TCC.}
 \end{frame}
 
-% 43 - PAINÉIS CAUSAIS MONOCROMÁTICOS
-\begin{frame}{Painéis causais de oclusão: monocromáticos}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
+% 42b - PAINEL CAUSAL RGB: CIFAR-100 COARSE (FIGURA 58 DO TCC)
+\begin{frame}{Painel causal de oclusão (RGB): CIFAR-100 Coarse (\texttt{cifar100\_01})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.59\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{painel_oclusao_fashion_mnist_06_media.png}\\[4pt]
-      {\footnotesize \texttt{fashion\_06} (pulôver, média): CNN/Vet acertam cl.\ 2 (23--26/64); D20 e Híbridos partem da cl.\ 6 (16 e 31/64).}
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{painel_oclusao_cifar100_coarse_01_desfoque.png}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{painel_oclusao_mnist_06_desfoque.png}\\[4pt]
-      {\footnotesize \texttt{mnist\_06} (dígito ``2'', desfoque): só D20 img.\ acerta (17/64); CNN, Vet e Híbridos preveem ``7'' (até $+10{,}46$).}
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Leitura causal ($2\times 2$ vs.\ $2\times 2$)}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textbf{Entrada (\textit{insects}):} borramento gaussiano local em grade $8\times 8$
+          \item \textcolor{okgreen}{\textbf{A. Clássicos:}} todos preveem \textit{insects}; CNN e Vetoriais mantêm $0/64$ trocas; D20 img.\ tem $2/64$ ($+0{,}81$)
+          \item \textbf{B. Quânticos:} os 4 PQCs acertam na imagem intacta, mas exibem $3/64$ trocas para \textit{flowers} ($+1{,}51$) ao borrar o inseto
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
-  \fonte{Elaborado pelo autor (2026).}
+  \fonte{Elaborado pelo autor (2026) --- Figura 58 do TCC.}
+\end{frame}
+
+% 43a - PAINEL CAUSAL MONOCROMÁTICO: FASHION-MNIST (FIGURA 56 DO TCC)
+\begin{frame}{Painel causal de oclusão: Fashion-MNIST (\texttt{fashion\_06})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.59\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{painel_oclusao_fashion_mnist_06_media.png}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Leitura causal ($2\times 2$ vs.\ $2\times 2$)}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textbf{Entrada (cl.\ 2, pulôver):} oclusão $8\times 8$ pela média constante
+          \item \textbf{A. Clássicos:} CNN ($23/64$) e Vetoriais ($26/64$) acertam cl.\ 2 mas invertem na gola/mangas; D20 img.\ parte da cl.\ 6 ($16/64$)
+          \item \textcolor{badred}{\textbf{B. Quânticos:}} os 4 PQCs partem da cl.\ 6 e sofrem $31/64$ trocas ($+3{,}40$), expondo fronteira instável cl.\ 2 vs.\ 6
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \fonte{Elaborado pelo autor (2026) --- Figura 56 do TCC.}
+\end{frame}
+
+% 43b - PAINEL CAUSAL MONOCROMÁTICO: MNIST (FIGURA 57 DO TCC)
+\begin{frame}{Painel causal de oclusão: MNIST (\texttt{mnist\_06})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.59\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{painel_oclusao_mnist_06_desfoque.png}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Leitura causal ($2\times 2$ vs.\ $2\times 2$)}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textbf{Entrada (dígito ``2''):} traço ambíguo sob borramento gaussiano $8\times 8$
+          \item \textcolor{okgreen}{\textbf{A. Clássicos:}} apenas D20 imagem acerta cl.\ 2 ($17/64$, $+1{,}83$); CNN ($5/64$) e Vetoriais ($8/64$, $+8{,}65$) preveem ``7''
+          \item \textbf{B. Quânticos:} os 4 PQCs preveem ``7'' ($8/64$ e $+10{,}46$ no Win; $7/64$ e $+4{,}34$ no Mac), sensíveis à base do traço
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \fonte{Elaborado pelo autor (2026) --- Figura 57 do TCC.}
 \end{frame}
 
 % 44 - CUSTO COMPUTACIONAL POR ETAPA (SEÇÃO 4.8 ATUALIZADA)
@@ -1161,11 +1176,24 @@
   \fonte{Elaborado pelo autor (2026).}
 \end{frame}
 
-% 47b - TRAJETÓRIAS TEMPORAIS DE MACRO-F1 (CNN FP32 VS. PQCS - ZOOM)
-\begin{frame}{Trajetórias temporais de Macro-F1: CNN FP32 vs.\ PQCs}
-  \centering
-  \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{fig_48_metricas_por_tempo_cnn_pqc.png}
-  \fonte{Elaborado pelo autor (2026). Recorte ampliado no platô superior de convergência.}
+% 47b - TRAJETÓRIAS TEMPORAIS DE MACRO-F1 (FIGURA 63 DO TCC)
+\begin{frame}{Trajetórias temporais de Macro-F1 nas nove bases (até \texttt{best.keras})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{fig_48_metricas_por_tempo.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Dinâmica temporal (escala log)}
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item \textcolor{okgreen}{\textbf{Vetoriais (Mac/Linux):}} atingem \texttt{best.keras} em 1,4--20,3~s (antes da 1ª época da CNN ou PQC)
+          \item \textbf{CNN FP32:} convergência gradual até o terço final (mediana na época 88; 24,2~h)
+          \item \textcolor{badred}{\textbf{PQCs $4\times 5$:}} mesmo platô deslocado $\sim 10^3\times$ à direita, com longas caudas tracejadas pós-recorde
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \fonte{Elaborado pelo autor (2026) --- Figura 63 do TCC.}
 \end{frame}
 
 % 47c - CUSTO ATÉ best.keras E PARADA ANTECIPADA (CNN FP32 VS. PQCS - ZOOM)

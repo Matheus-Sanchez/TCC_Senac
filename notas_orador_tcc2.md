@@ -47,13 +47,13 @@ Arquivos dos slides: [apresentacao-tcc2-math-sd.tex](file:///G:/repos/TCC/templa
 
 ## 5. Resultados (8:00)
 **31 · Tabela Macro-F1 (1:00)** Guiar o olhar: coluna Híbrido vs. CNN e vs. `Dense20`. Mostrar proximidade e citar o asterisco do GTSRB.
-**32 · Gráfico de $\Delta$ (1:00)** Barras azuis (vs. CNN) parecem ganhos; barras laranja (vs. `Dense20`) ficam em torno de zero. Médias: `+0,23` e `−0,01 p.p.`
+**32 · Variação `Dense20` vs. CNN — Figura 47 (1:00)** Mostrar que o gargalo clássico (`Dense20`) já captura ganhos frente à CNN original em EMNIST (`+0,91` a `+1,12 p.p.`) e SVHN (`+0,48` a `+0,73 p.p.`), com média `+0,24 p.p.` no controle vetorial.
 **33 · Papel do `Dense20` (1:15)** *Slide-chave:* EMNIST `+0,755` vs. CNN, mas `Dense20` já chega a `88,642`. O ganho vem da projeção de 20 dimensões, não do circuito.
-**34 · Complexidade do domínio (1:00)** O domínio governa: 99% → 73% → 47% (CIFAR-100 Coarse e FER2013).
+**34 · Variação pareada dos 36 híbridos vs. `Dense20` vetorial — Figura 49 (1:00)** Nas 9 bases e 4 variantes quânticas (`36` pares), $\Delta$ fica contido entre `−0,449 p.p.` (CIFAR-100 Coarse) e `+0,620 p.p.` (FER2013), com média `−0,01 p.p.` e desvio `< 0,05 p.p.` entre PennyLane e Qiskit.
 **35 · GTSRB (0:45)** 99,4%–99,6% refletem a sobreposição de *tracks* na partição, não generalização para placas inéditas.
 **36 · Explicabilidade global (0:45)** 73.728 oclusões 8×8: média constante provoca mais trocas que borramento (pico 23,4% CIFAR-100 Coarse); Spearman Grad-CAM vs. oclusão tem mediana $\rho = 0{,}002$.
-**37 · Painéis causais RGB (0:45)** `gtsrb_07_media` (híbridos preveem cl. 10 com sensibilidade no símbolo, queda até `+9,02`) e `cifar100_coarse_01_desfoque` (híbridos trocam 3/64 para *flowers* ao borrar o inseto).
-**38 · Painéis causais monocromáticos (0:45)** `fashion_mnist_06_media` (fronteira instável cl. 2 vs. cl. 6: até 31/64 trocas nos híbridos) e `mnist_06_desfoque` (sensibilidade na base do dígito "2" levando à predição "7").
+**37 · Painéis causais RGB — Figuras 55 e 58, 1 por slide (0:45)** Contrastar a grade `2×2` clássica (A) com a grade `2×2` quântica (B): em `gtsrb_07_media` os 4 PQCs preveem cl. 10 com sensibilidade no símbolo (queda até `+9,02`); em `cifar100_coarse_01_desfoque` os 4 PQCs trocam `3/64` para *flowers* (`+1,51`) ao borrar o inseto.
+**38 · Painéis causais monocromáticos — Figuras 56 e 57, 1 por slide (0:45)** Em `fashion_mnist_06_media`, fronteira instável cl. 2 vs. cl. 6 (`23–26/64` trocas nos clássicos e `31/64` nos 4 PQCs); em `mnist_06_desfoque`, só `Dense20 imagem` acerta o dígito "2" (`17/64`), enquanto CNN, Vetoriais e os 4 PQCs preveem "7" (queda até `+10,46` na base do traço).
 **39 · Custo computacional (0:45)** 36 híbridos = `503,66 h` (`20,99` dias) vs. 18 vetoriais = `558,88 s` (`9,31 min`) — **778× a 2.854×** mais lento. Pico de `54,93 h` (EMNIST Win/Qiskit). iMac M4 até `3,18×` mais rápido no PennyLane.
 **40 · Síntese (0:30)** Três ✓ e um ✗: estável, competitivo, sem vantagem quântica; sem atribuição causal pela semente única.
 
